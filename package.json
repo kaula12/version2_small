@@ -1,0 +1,78 @@
+{
+  "name": "business-manager-supabase",
+  "version": "1.0.0",
+  "description": "All-in-One Small Business Manager with Supabase + Expo",
+  "private": true,
+  "workspaces": [
+    "mobile",
+    "shared"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run setup:env && npm run setup:supabase",
+    "setup:env": "cp .env.example .env && echo 'Please configure your .env file with Supabase credentials'",
+    "setup:supabase": "cd supabase && supabase start",
+    "dev": "cd mobile && npm run start",
+    "dev:mobile": "cd mobile && npm run start",
+    "dev:ios": "cd mobile && npm run ios",
+    "dev:android": "cd mobile && npm run android",
+    "dev:web": "cd mobile && npm run web",
+    "supabase:start": "cd supabase && supabase start",
+    "supabase:stop": "cd supabase && supabase stop",
+    "supabase:reset": "cd supabase && supabase db reset",
+    "supabase:migrate": "cd supabase && supabase db push",
+    "supabase:functions": "cd supabase && supabase functions serve",
+    "supabase:deploy": "cd supabase && supabase db push && supabase functions deploy",
+    "test": "npm run test:mobile",
+    "test:mobile": "cd mobile && npm test",
+    "build": "npm run build:mobile",
+    "build:mobile": "cd mobile && npm run build",
+    "build:android": "cd mobile && eas build --platform android",
+    "build:ios": "cd mobile && eas build --platform ios",
+    "lint": "npm run lint:mobile",
+    "lint:mobile": "cd mobile && npm run lint",
+    "clean": "npm run clean:mobile && npm run clean:node_modules",
+    "clean:mobile": "cd mobile && rm -rf node_modules .expo",
+    "clean:node_modules": "rm -rf node_modules",
+    "deploy:staging": "npm run supabase:deploy && cd mobile && eas update --branch staging",
+    "deploy:prod": "npm run supabase:deploy && cd mobile && eas update --branch production"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "supabase": "^1.123.4"
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "keywords": [
+    "business-management",
+    "pos-system",
+    "inventory-management",
+    "mpesa-integration",
+    "offline-first",
+    "kenya",
+    "small-business",
+    "expo",
+    "react-native",
+    "supabase"
+  ],
+  "author": "Business Manager Team",
+  "license": "MIT"
+}
+
